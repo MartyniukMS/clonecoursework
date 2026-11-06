@@ -81,9 +81,9 @@ namespace VirtualMuseum.EditorTools
         static void Plaque(Transform parent, Vector3 localPos, Quaternion localRot, ExhibitData d)
         {
             var p = Go("Plaque", parent, localPos, localRot).transform;
-            Box("Plate", p, new Vector3(0f, 0f, 0.006f), new Vector3(0.32f, 0.18f, 0.012f), M["Plaque_Paper"], false, true, false, false);
-            Box("Edge", p, new Vector3(0f, 0f, 0.003f), new Vector3(0.335f, 0.195f, 0.006f), M["Trim_Gold"], false, true, false, false);
-            var canvas = UIFactory.WorldCanvas("Label", p, new Vector2(300f, 160f), 0.001f, false);
+            Box("Plate", p, new Vector3(0f, 0f, 0.006f), new Vector3(0.42f, 0.235f, 0.012f), M["Plaque_Paper"], false, true, false, false);
+            Box("Edge", p, new Vector3(0f, 0f, 0.003f), new Vector3(0.435f, 0.25f, 0.006f), M["Trim_Gold"], false, true, false, false);
+            var canvas = UIFactory.WorldCanvas("Label", p, new Vector2(300f, 160f), 0.0013f, false);
             canvas.transform.localPosition = new Vector3(0f, 0f, 0.0125f);
             canvas.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
             var dark = new Color(0.12f, 0.1f, 0.08f);
@@ -199,7 +199,7 @@ namespace VirtualMuseum.EditorTools
             // прожектор під кутом ~45° до стіни: рівномірне освітлення полотна без відблисків
             var spot = Spot(t, new Vector3(0f, 4.6f - wallPoint.y, 2.4f), Vector3.zero, Mathf.Max(w, h) * 0.5f + fw, Mathf.Lerp(1.6f, 2.2f, Mathf.InverseLerp(0.8f, 3f, w)));
 
-            Plaque(t, new Vector3(-(w * 0.5f + fw + 0.24f), 1.38f - wallPoint.y, 0f), Quaternion.identity, ex.data);
+            Plaque(t, new Vector3(-(w * 0.5f + fw + 0.3f), 1.38f - wallPoint.y, 0f), Quaternion.identity, ex.data);
 
             ex.focusPoint = Go("FocusPoint", t, new Vector3(0f, 0f, 0.05f)).transform;
             ex.guidePoint = Go("GuidePoint", t, new Vector3(-(w * 0.5f + 1.0f), 1.35f - wallPoint.y, 1.3f)).transform;

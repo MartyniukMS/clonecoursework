@@ -35,6 +35,12 @@ namespace VirtualMuseum
         public bool faceUser = true;
         [Tooltip("Автоматично закрити, якщо користувач відійшов далі, ніж на N метрів (0 - вимкнено)")]
         public float autoCloseDistance = 7f;
+        [Tooltip("Показувати панель поруч із користувачем, а не біля експоната")]
+        public bool placeNearUser = true;
+        [Tooltip("Відстань від очей користувача до панелі, м")]
+        public float distanceFromUser = 1.3f;
+        [Tooltip("Зміщення панелі по висоті відносно очей, м")]
+        public float heightOffset = -0.15f;
 
         Exhibit _current;
         bool _expanded;
@@ -173,6 +179,17 @@ namespace VirtualMuseum
         {
             Transform anchor = _current.infoPanelAnchor ? _current.infoPanelAnchor : _current.transform;
             transform.position = anchor.position;
+            if (!_cam) _cam = Camera.main;
+            if (placeNearUser && _cam)
+            {
+                // панель з'являється перед користувачем (у бік якоря), щоб текст було добре видно у VR
+                Vector3 eye = _cam.transform.position;
+                Vector3 dir = anchor.position - eye;
+                dir.y = 0f;
+                float dist = dir.magnitude;
+                if (dist > 0.01f)
+                    transform.position = eye + dir / dist * Mathf.Min(dist, distanceFromUser) + Vector3.up * heightOffset;
+            }
             if (snap) transform.rotation = anchor.rotation;
             FaceUser(snap ? 1f : Time.deltaTime * 3f);
         }

@@ -26,7 +26,7 @@ namespace VirtualMuseum.EditorTools
             root.transform.position = new Vector3(0f, -10f, 0f);
             var panel = root.AddComponent<ExhibitInfoPanel>();
 
-            var canvas = UIFactory.WorldCanvas("Canvas", root.transform, new Vector2(1000f, 640f), 0.00072f, true);
+            var canvas = UIFactory.WorldCanvas("Canvas", root.transform, new Vector2(1000f, 640f), 0.00085f, true);
             panel.canvas = canvas;
             var group = canvas.gameObject.AddComponent<CanvasGroup>();
             panel.canvasGroup = group;
@@ -49,36 +49,36 @@ namespace VirtualMuseum.EditorTools
             panel.previewImage = raw;
             panel.previewFitter = fitter;
 
-            panel.categoryText = UIFactory.Text("Category", card.transform, "КАТЕГОРІЯ", 19f, UIFactory.AccentColor, TextAlignmentOptions.TopLeft, FontStyles.Bold);
+            panel.categoryText = UIFactory.Text("Category", card.transform, "КАТЕГОРІЯ", 22f, UIFactory.AccentColor, TextAlignmentOptions.TopLeft, FontStyles.Bold);
             UIFactory.Place(panel.categoryText.rectTransform, 352f, 36f, 620f, 28f);
             panel.titleText = UIFactory.Text("Title", card.transform, "Назва експоната", 42f, UIFactory.TextColor, TextAlignmentOptions.TopLeft, FontStyles.Bold);
             UIFactory.Place(panel.titleText.rectTransform, 352f, 66f, 620f, 104f);
             panel.titleText.enableAutoSizing = true;
             panel.titleText.fontSizeMin = 26f;
             panel.titleText.fontSizeMax = 42f;
-            panel.authorText = UIFactory.Text("Author", card.transform, "Автор", 24f, UIFactory.MutedText, TextAlignmentOptions.TopLeft, FontStyles.Italic);
+            panel.authorText = UIFactory.Text("Author", card.transform, "Автор", 28f, UIFactory.MutedText, TextAlignmentOptions.TopLeft, FontStyles.Italic);
             UIFactory.Place(panel.authorText.rectTransform, 352f, 172f, 620f, 34f);
-            panel.metaText = UIFactory.Text("Meta", card.transform, "", 19f, UIFactory.TextColor);
+            panel.metaText = UIFactory.Text("Meta", card.transform, "", 23f, UIFactory.TextColor);
             UIFactory.Place(panel.metaText.rectTransform, 352f, 212f, 620f, 124f);
             panel.metaText.enableAutoSizing = true;
-            panel.metaText.fontSizeMin = 14f;
-            panel.metaText.fontSizeMax = 19f;
+            panel.metaText.fontSizeMin = 17f;
+            panel.metaText.fontSizeMax = 23f;
 
             var divider = UIFactory.Image("Divider", card.transform, new Color(1f, 1f, 1f, 0.08f));
             UIFactory.Place(divider.rectTransform, 28f, 350f, 944f, 2f);
-            panel.bodyText = UIFactory.Text("Body", card.transform, "", 22f, UIFactory.TextColor);
+            panel.bodyText = UIFactory.Text("Body", card.transform, "", 27f, UIFactory.TextColor);
             UIFactory.Place(panel.bodyText.rectTransform, 28f, 362f, 944f, 178f);
             panel.bodyText.enableAutoSizing = true;
-            panel.bodyText.fontSizeMin = 13f;
-            panel.bodyText.fontSizeMax = 22f;
+            panel.bodyText.fontSizeMin = 17f;
+            panel.bodyText.fontSizeMax = 27f;
             panel.bodyText.lineSpacing = 4f;
 
-            panel.moreButton = UIFactory.Button("MoreButton", card.transform, "Детальніше", 24f, out var moreLabel);
+            panel.moreButton = UIFactory.Button("MoreButton", card.transform, "Детальніше", 28f, out var moreLabel);
             UIFactory.Place((RectTransform)panel.moreButton.transform, 28f, 556f, 300f, 60f);
             panel.moreButtonLabel = moreLabel;
-            panel.guideButton = UIFactory.Button("GuideButton", card.transform, "Розповідь гіда", 24f, out _, new Color(0.13f, 0.32f, 0.42f, 1f));
+            panel.guideButton = UIFactory.Button("GuideButton", card.transform, "Розповідь гіда", 28f, out _, new Color(0.13f, 0.32f, 0.42f, 1f));
             UIFactory.Place((RectTransform)panel.guideButton.transform, 350f, 556f, 300f, 60f);
-            panel.closeButton = UIFactory.Button("CloseButton", card.transform, "Закрити", 24f, out _, new Color(0.38f, 0.14f, 0.14f, 1f));
+            panel.closeButton = UIFactory.Button("CloseButton", card.transform, "Закрити", 28f, out _, new Color(0.38f, 0.14f, 0.14f, 1f));
             UIFactory.Place((RectTransform)panel.closeButton.transform, 672f, 556f, 300f, 60f);
 
             PrefabUtility.SaveAsPrefabAssetAndConnect(root, PrefabDir + "/ExhibitInfoPanel.prefab", InteractionMode.AutomatedAction);
@@ -198,10 +198,10 @@ namespace VirtualMuseum.EditorTools
 
         static GuideSpeechBubble BuildSpeechBubble(Transform parent)
         {
-            var holder = Go("SpeechBubble", parent, new Vector3(0f, 0.62f, 0f));
+            var holder = Go("SpeechBubble", parent, new Vector3(0f, 0.7f, 0f));
             holder.AddComponent<Billboard>();
             var bubble = holder.AddComponent<GuideSpeechBubble>();
-            var canvas = UIFactory.WorldCanvas("Canvas", holder.transform, new Vector2(620f, 400f), 0.00105f, false);
+            var canvas = UIFactory.WorldCanvas("Canvas", holder.transform, new Vector2(620f, 400f), 0.0015f, false);
             ((RectTransform)canvas.transform).pivot = new Vector2(0.5f, 0f);
             var group = canvas.gameObject.AddComponent<CanvasGroup>();
             var panel = UIFactory.Image("Panel", canvas.transform, new Color(0.06f, 0.1f, 0.14f, 0.92f), UIFactory.Rounded);
@@ -216,7 +216,7 @@ namespace VirtualMuseum.EditorTools
             border.rectTransform.pivot = new Vector2(0f, 0.5f);
             border.rectTransform.offsetMin = new Vector2(10f, 14f);
             border.rectTransform.offsetMax = new Vector2(18f, -14f);
-            var text = UIFactory.Text("Text", panel.transform, "", 30f, UIFactory.TextColor, TextAlignmentOptions.MidlineLeft);
+            var text = UIFactory.Text("Text", panel.transform, "", 32f, UIFactory.TextColor, TextAlignmentOptions.MidlineLeft);
             UIFactory.Stretch(text.rectTransform);
             text.rectTransform.offsetMin = new Vector2(36f, 28f);
             text.rectTransform.offsetMax = new Vector2(-36f, -28f);
@@ -258,7 +258,7 @@ namespace VirtualMuseum.EditorTools
             UIFactory.Place(info.statsText.rectTransform, 70f, 306f, 660f, 420f);
             info.statsText.enableAutoSizing = true;
             info.statsText.fontSizeMin = 18f;
-            info.statsText.fontSizeMax = 28f;
+            info.statsText.fontSizeMax = 34f;
 
             var helpHeader = UIFactory.Text("HelpHeader", bg.transform, "Як користуватися", 38f, UIFactory.TextColor, TextAlignmentOptions.TopLeft, FontStyles.Bold);
             UIFactory.Place(helpHeader.rectTransform, 790f, 250f, 640f, 50f);
@@ -271,7 +271,7 @@ namespace VirtualMuseum.EditorTools
             UIFactory.Place(help.rectTransform, 790f, 306f, 650f, 420f);
             help.enableAutoSizing = true;
             help.fontSizeMin = 18f;
-            help.fontSizeMax = 27f;
+            help.fontSizeMax = 33f;
 
             // вивіски над прорізами залів
             HallSign(ui, "Sign_ArtHall", new Vector3(-5.5f, 4.4f, ZFront - 0.17f), "ЗАЛА МИСТЕЦТВА", "← Живопис • Скульптура");
@@ -285,8 +285,8 @@ namespace VirtualMuseum.EditorTools
             Box("Post", stand.transform, new Vector3(0f, 0.5f, 0f), new Vector3(0.08f, 1.0f, 0.08f), M["Metal_Brass"], true, true, false, false);
             Box("Foot", stand.transform, new Vector3(0f, 0.015f, 0f), new Vector3(0.45f, 0.03f, 0.45f), M["Metal_Brass"], false, true, false, false);
             var tilt = Go("Tilt", stand.transform, new Vector3(0f, 1.12f, -0.02f), Quaternion.Euler(35f, 0f, 0f)).transform;
-            Box("Back", tilt, new Vector3(0f, 0f, 0.012f), new Vector3(0.68f, 0.5f, 0.02f), M["Plaque_Dark"], false, true, false, false);
-            var pc = UIFactory.WorldCanvas("Canvas", tilt, new Vector2(800f, 580f), 0.0008f, true);
+            Box("Back", tilt, new Vector3(0f, 0f, 0.012f), new Vector3(0.84f, 0.61f, 0.02f), M["Plaque_Dark"], false, true, false, false);
+            var pc = UIFactory.WorldCanvas("Canvas", tilt, new Vector2(800f, 580f), 0.001f, true);
             pc.transform.localPosition = new Vector3(0f, 0f, -0.002f);
             var pbg = UIFactory.Image("Background", pc.transform, UIFactory.PanelColor, UIFactory.Rounded);
             UIFactory.Stretch(pbg.rectTransform);
