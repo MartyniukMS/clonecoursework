@@ -1,0 +1,8 @@
+Paintings downloaded from Wikimedia Commons (public domain reproductions).
+file | source title | artist | license | page
+mona_lisa.jpg | Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg | Leonardo da Vinci | Public domain | https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg
+starry_night.jpg | Van Gogh - Starry Night - Google Art Project.jpg | Vincent van Gogh | Public domain | https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg
+great_wave.jpg | Tsunami by hokusai 19th century.jpg | Katsushika Hokusai | Public domain | https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+pearl_earring.jpg | 1665 Girl with a Pearl Earring.jpg | Johannes Vermeer | Public domain | https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg
+ninth_wave.jpg | Hovhannes Aivazovsky - The Ninth Wave - Google Art Project.jpg | Hovhannes Aivazovsky (1817 - 1900) – painter (Russian) Born in Rossiiskaya imperiya, Feodosia. Died in Rossiiskaya imperiya, Feodosia. Details on Google Art Project | Public domain | https://commons.wikimedia.org/wiki/File:Hovhannes_Aivazovsky_-_The_Ninth_Wave_-_Google_Art_Project.jpg
+moonlit_dnieper.jpg | Kuindzhi Moonlit night on the Dnieper 1880 grm x2.jpg | Arkhip Kuindzhi | Public domain | https://commons.wikimedia.org/wiki/File:Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg
