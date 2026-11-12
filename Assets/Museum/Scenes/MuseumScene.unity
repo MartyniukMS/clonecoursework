@@ -13272,6 +13272,7 @@ MonoBehaviour:
   guide: {fileID: 1951631031378000519}
   greetButton: {fileID: 1992323646}
   talkButton: {fileID: 1998756148}
+  talkClip: {fileID: 8300000, guid: 62019f77d73eb6649a2fa474ee3a615d, type: 3}
   listenButton: {fileID: 838485329}
   pointButton: {fileID: 529182825}
   confusedButton: {fileID: 565255086}
@@ -34182,7 +34183,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 2
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!223 &1557547050
 Canvas:
   m_ObjectHideFlags: 0
@@ -49024,6 +49025,18 @@ PrefabInstance:
       propertyPath: homePoint
       value: 
       objectReference: {fileID: 1692588573}
+    - target: {fileID: 7505719950628085216, guid: 5ec6ad22030acae4190a6afb1b8ad9f7, type: 3}
+      propertyPath: pointClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 5d3f83527b2793340bba6dabfe6f0d05, type: 3}
+    - target: {fileID: 7505719950628085216, guid: 5ec6ad22030acae4190a6afb1b8ad9f7, type: 3}
+      propertyPath: listenClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 11b7671a4cfd67e4c9d14c9cdd25a455, type: 3}
+    - target: {fileID: 7505719950628085216, guid: 5ec6ad22030acae4190a6afb1b8ad9f7, type: 3}
+      propertyPath: confusedClip
+      value: 
+      objectReference: {fileID: 8300000, guid: e7478d6df2f6ca94287c76744bb7e609, type: 3}
     - target: {fileID: 8945342894739448126, guid: 5ec6ad22030acae4190a6afb1b8ad9f7, type: 3}
       propertyPath: m_Name
       value: MuseumGuide_RoboGuide
