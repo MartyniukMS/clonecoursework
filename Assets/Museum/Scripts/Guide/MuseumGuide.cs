@@ -62,6 +62,9 @@ namespace VirtualMuseum
         public float turnSpeed = 4f;
         public float arriveTimeout = 15f;
 
+        [Tooltip("Радіус гіда для перевірки перешкод у запасному режимі руху, м")]
+        public float obstacleRadius = 0.45f;
+
         [Header("Репліки")]
         [TextArea(2, 6)]
         public string greetingText =
@@ -554,7 +557,7 @@ namespace VirtualMuseum
 
             float start = Time.time;
 
-            if (_useAgent)
+            if (EnsureAgent())
             {
                 Vector3 floor = destination;
 
@@ -579,42 +582,82 @@ namespace VirtualMuseum
             }
             else
             {
-                Vector3 target = new Vector3(
-                    destination.x,
-                    transform.position.y,
-                    destination.z
-                );
-
-                while (
-                    Time.time - start < arriveTimeout &&
-                    HorizontalDistance(transform.position, target) > 0.05f
-                )
+                // Запасний режим (агент недоступний): летимо по кутах шляху NavMesh,
+                // а якщо сітки немає - по прямій, але зупиняємось перед стіною.
+                var waypoints = new System.Collections.Generic.List<Vector3>();
+                var path = new NavMeshPath();
+                if (NavMesh.SamplePosition(transform.position, out var fromHit, 3f, NavMesh.AllAreas) &&
+                    NavMesh.SamplePosition(destination, out var toHit, 3f, NavMesh.AllAreas) &&
+                    NavMesh.CalculatePath(fromHit.position, toHit.position, NavMesh.AllAreas, path) &&
+                    path.status != NavMeshPathStatus.PathInvalid)
                 {
-                    transform.position = Vector3.MoveTowards(
-                        transform.position,
-                        target,
-                        1.3f * Time.deltaTime
-                    );
+                    for (int i = 1; i < path.corners.Length; i++) waypoints.Add(path.corners[i]);
+                }
+                else
+                {
+                    waypoints.Add(destination);
+                }
 
-                    Vector3 dir = target - transform.position;
-                    dir.y = 0f;
+                animator.SetBool(FlyingId, true);
 
-                    if (dir.sqrMagnitude > 1e-4f)
+                foreach (var wp in waypoints)
+                {
+                    Vector3 target = new Vector3(wp.x, transform.position.y, wp.z);
+
+                    while (
+                        Time.time - start < arriveTimeout &&
+                        HorizontalDistance(transform.position, target) > 0.05f
+                    )
                     {
-                        transform.rotation = Quaternion.Slerp(
-                            transform.rotation,
-                            Quaternion.LookRotation(dir),
-                            Time.deltaTime * turnSpeed
-                        );
+                        Vector3 dir = target - transform.position;
+                        dir.y = 0f;
+                        float step = 1.3f * Time.deltaTime;
+
+                        if (Physics.SphereCast(transform.position, obstacleRadius, dir.normalized, out var wall,
+                                step + obstacleRadius, ~0, QueryTriggerInteraction.Ignore) &&
+                            !wall.collider.transform.IsChildOf(transform))
+                        {
+                            break; // попереду перешкода - далі не летимо
+                        }
+
+                        transform.position = Vector3.MoveTowards(transform.position, target, step);
+
+                        if (dir.sqrMagnitude > 1e-4f)
+                        {
+                            transform.rotation = Quaternion.Slerp(
+                                transform.rotation,
+                                Quaternion.LookRotation(dir),
+                                Time.deltaTime * turnSpeed
+                            );
+                        }
+
+                        yield return null;
                     }
-
-                    animator.SetBool(FlyingId, true);
-
-                    yield return null;
                 }
 
                 animator.SetBool(FlyingId, false);
             }
+        }
+
+        /// <summary>
+        /// Гарантує, що NavMeshAgent стоїть на навігаційній сітці (сітка могла завантажитися пізніше за гіда).
+        /// </summary>
+        bool EnsureAgent()
+        {
+            if (!agent) return false;
+            if (_useAgent && agent.enabled && agent.isOnNavMesh) return true;
+
+            if (!agent.enabled) agent.enabled = true;
+            if (!agent.isOnNavMesh &&
+                NavMesh.SamplePosition(transform.position, out var hit, 3f, NavMesh.AllAreas))
+            {
+                agent.Warp(hit.position);
+            }
+
+            _useAgent = agent.isOnNavMesh;
+            if (_useAgent) agent.updateRotation = false;
+            else agent.enabled = false;
+            return _useAgent;
         }
 
         IEnumerator WaitForFacing(float maxTime)
